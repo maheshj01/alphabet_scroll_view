@@ -9,7 +9,8 @@ on:
       - master
   workflow_dispatch:
 
-# A new push to the same PR cancels the run that is still in progress.concurrency:
+# A new push to the same PR cancels the run that is still in progress.
+concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
@@ -52,8 +53,9 @@ jobs:
       - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: "3.27.0" # keep in sync with environment.flutter in pubspec.yaml
+          flutter-version: "3.47.7" # keep in sync with environment.flutter in pubspec.yaml
           channel: stable
           cache: true
+      # the example app targets the latest Flutter, not 3.47.7.
       - run: flutter pub get
       - run: flutter analyze --no-fatal-infos lib
