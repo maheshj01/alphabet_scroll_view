@@ -9,8 +9,7 @@ on:
       - master
   workflow_dispatch:
 
-# A new push to the same PR cancels the run that is still in progress.
-concurrency:
+# A new push to the same PR cancels the run that is still in progress.concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
