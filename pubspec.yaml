@@ -2,7 +2,7 @@ name: alphabet_scroll_view
 description:
   A scrollable list grouped by first letter, with a letter sidebar you can tap
   or drag to jump to a letter, like the iOS contacts list.
-version: 0.3.2
+version: 1.0.0
 homepage: https://github.com/maheshj01/alphabet_scroll_view
 repository: https://github.com/maheshj01/alphabet_scroll_view
 issue_tracker: https://github.com/maheshj01/alphabet_scroll_view/issues
