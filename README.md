@@ -25,6 +25,14 @@ flutter pub add alphabet_scroll_view
 import 'package:alphabet_scroll_view/alphabet_scroll_view.dart';
 ```
 
+### Using an AI coding agent?
+
+Install the [flutter-alphabet-scroll-view](https://github.com/maheshj01/skills/tree/main/skills/flutter-alphabet-scroll-view) skill so your agent (Claude Code, Cursor, Copilot, ...) knows this API, including how to migrate from 0.x:
+
+```bash
+npx skills add maheshj01/skills --skill flutter-alphabet-scroll-view
+```
+
 ## Usage
 
 ```dart
