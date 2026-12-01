@@ -2,7 +2,7 @@
 
 A scrollable list grouped by first letter, with a letter sidebar you can tap or drag to jump to a letter, like the iOS contacts list.
 
-![ezgif com-gif-maker](https://user-images.githubusercontent.com/31410839/105130232-a58abc00-5b0c-11eb-930e-445ae498ba98.gif)
+<img width="640" height="505" alt="Screen Recording 2026-12-01 at 14 24 41" src="https://github.com/user-attachments/assets/4813ff24-550e-453b-bbda-f1233070f6ca" />
 
 ## Features
 
