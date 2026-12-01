@@ -1,0 +1,61 @@
+name: test
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+    branches:
+      - master
+  workflow_dispatch:
+
+# A new push to the same PR cancels the run that is still in progress.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Required check: branch protection on master blocks merging if it fails.
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - name: Check formatting
+        run: dart format --output=none --set-exit-if-changed lib test example/lib example/test
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - name: Analyze and test the example
+        working-directory: example
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+
+  # Required check: the package must keep building on the minimum Flutter
+  # version in pubspec.yaml. Only lib/ is analyzed because the tests use
+  # newer flutter_test APIs.
+  minimum-flutter:
+    name: minimum Flutter version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.7" # keep in sync with environment.flutter in pubspec.yaml
+          channel: stable
+          cache: true
+      # the example app targets the latest Flutter, not 3.47.7.
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos lib

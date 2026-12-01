@@ -1,5 +1,6 @@
 {
-    "image": "cirrusci/flutter:beta",
-    "forwardPorts": [3000]
-  }
-  
+  "image": "cirrusci/flutter:stable",
+  "forwardPorts": [
+    3000
+  ]
+}
